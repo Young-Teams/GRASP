@@ -1,0 +1,35 @@
+﻿Current focus:
+{current_focus}
+
+Available context:
+- Device roles: {roles_json}
+- Target specs: {specs_json}
+- Device constraints: {constraints_json}
+- Current tail/reference current context: Itail = {itail} uA, IDC_max = {idc_max} uA
+- Full iteration history: {history_json}
+
+Instructions:
+- Base your proposal on the latest valid history entry unless `current_focus` explicitly tells you to anchor to another baseline.
+- Use recent history to infer which knobs are helping or hurting Gain, GBW, PM, SR, and IDC.
+- If the history contains `param_change`, `result_delta`, and `gap_delta`, use those fields explicitly as empirical evidence for your sensitivity matrix and dominant-lever judgment.
+- Before proposing updates, identify a compact sensitivity matrix or ranked sensitivity table for the current operating region.
+- In that sensitivity analysis, separate which device group matters most from which knob inside that group matters most.
+- If recent history mostly explored one knob of a group, explicitly check whether the other knob of that same group should be explored now.
+- Prefer the smallest change that has a clear physical purpose.
+- When specs are close, do not make multi-directional aggressive edits.
+- If the context says SR has already been auto-assisted, do not keep optimizing geometry mainly for SR.
+- Do not restate the entire history; extract the few facts that matter for the next decision.
+
+Required output JSON structure:
+1. `baseline_comparison`
+2. `sensitivity_analysis`
+3. `incremental_calculation`
+4. `reasoning_summary`
+
+In `incremental_calculation`, use exactly one key named `params_updated`.
+Its value must be a device-keyed object such as:
+`{{"XM1": {{"L": 0.325, "gm_id": 15.0}}, "XM2": {{"L": 0.325, "gm_id": 15.0}}}}`
+Only include devices you want to change.
+Use absolute new values, not deltas.
+
+Return JSON only.

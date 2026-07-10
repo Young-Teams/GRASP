@@ -1,0 +1,32 @@
+﻿* Five-transistor OTA IDC with project PDK (run from the GRASP project root)
+.lib '__WORKFLOW_DIR__/models/sky130.lib.spice' tt
+.include '__WORKFLOW_DIR__/sim/AMP.cir'
+
+V1 VSS 0 dc=0
+V0 VDD_SOURCE 0 dc=1.8
+VMEAS VDD_SOURCE VDD 0
+
+VIN Vinn 0 dc=0.9
+VIP Vinp 0 dc=0.9
+
+XI1 Vinp Vinn VDD VSS Vout AMP
+C1 Vout 0 2e-12
+
+.op
+.CONTROL
+run
+op
+print i(vmeas) > Idc_1.txt
+* Operating point: XM1-XM9, one line per device with vds vgs vth for saturation checking
+print @m.XI1.XM1.msky130_fd_pr__nfet_01v8[vds] @m.XI1.XM1.msky130_fd_pr__nfet_01v8[vgs] @m.XI1.XM1.msky130_fd_pr__nfet_01v8[vth] > Op_1.txt
+print @m.XI1.XM2.msky130_fd_pr__nfet_01v8[vds] @m.XI1.XM2.msky130_fd_pr__nfet_01v8[vgs] @m.XI1.XM2.msky130_fd_pr__nfet_01v8[vth] >> Op_1.txt
+print @m.XI1.XM3.msky130_fd_pr__nfet_01v8[vds] @m.XI1.XM3.msky130_fd_pr__nfet_01v8[vgs] @m.XI1.XM3.msky130_fd_pr__nfet_01v8[vth] >> Op_1.txt
+print @m.XI1.XM4.msky130_fd_pr__nfet_01v8[vds] @m.XI1.XM4.msky130_fd_pr__nfet_01v8[vgs] @m.XI1.XM4.msky130_fd_pr__nfet_01v8[vth] >> Op_1.txt
+print @m.XI1.XM5.msky130_fd_pr__pfet_01v8_lvt[vds] @m.XI1.XM5.msky130_fd_pr__pfet_01v8_lvt[vgs] @m.XI1.XM5.msky130_fd_pr__pfet_01v8_lvt[vth] >> Op_1.txt
+print @m.XI1.XM6.msky130_fd_pr__pfet_01v8_lvt[vds] @m.XI1.XM6.msky130_fd_pr__pfet_01v8_lvt[vgs] @m.XI1.XM6.msky130_fd_pr__pfet_01v8_lvt[vth] >> Op_1.txt
+print @m.XI1.XM7.msky130_fd_pr__pfet_01v8_lvt[vds] @m.XI1.XM7.msky130_fd_pr__pfet_01v8_lvt[vgs] @m.XI1.XM7.msky130_fd_pr__pfet_01v8_lvt[vth] >> Op_1.txt
+print @m.XI1.XM8.msky130_fd_pr__pfet_01v8_lvt[vds] @m.XI1.XM8.msky130_fd_pr__pfet_01v8_lvt[vgs] @m.XI1.XM8.msky130_fd_pr__pfet_01v8_lvt[vth] >> Op_1.txt
+print @m.XI1.XM9.msky130_fd_pr__nfet_01v8[vds] @m.XI1.XM9.msky130_fd_pr__nfet_01v8[vgs] @m.XI1.XM9.msky130_fd_pr__nfet_01v8[vth] >> Op_1.txt
+.ENDC
+.END
+

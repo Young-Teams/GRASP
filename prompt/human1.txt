@@ -1,0 +1,28 @@
+Design specifications:
+{user_input}
+
+Circuit netlist:
+{netlist_content}
+
+Please complete the following tasks:
+1. Identify which type of single-stage amplifier this circuit is and explain the key topological evidence.
+2. Derive the required tail current and scaling factor for the first transconductance stage, prioritizing SR and GBW constraints.
+3. Infer the functional role of each MOSFET and echo the original design specifications.
+
+The output must be JSON and include:
+- topology_analysis
+- calculation_scratchpad
+- device_roles
+- scale1
+- scale2
+- scale3
+- Itail
+- GBW_min
+- SR_min
+- PM_min
+- CL
+- I_ref
+- Gain_min
+- IDC_max
+
+Do not output Markdown.

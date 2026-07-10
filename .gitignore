@@ -1,0 +1,31 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local environment
+.env
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime outputs
+results/
+sim/log
+sim/_run_*.cir
+sim/AC_results_1.txt
+sim/Idc_1.txt
+sim/Op_1.txt
+sim/SR_1.txt
+sim/SR_tran.txt
+sim/single_simulation_result.json
+

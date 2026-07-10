@@ -1,0 +1,11 @@
+﻿Design specs and scaling factors (computed by Agent1):
+{specs_json}
+
+Circuit topology and inferred roles:
+{topology_json}
+
+Task:
+Provide parameter ranges for each device.
+Use physically reasonable single-stage OTA ranges. Keep matched devices symmetric and avoid ranges that would imply unrealistic width explosion.
+
+Output the JSON object for `devices` only.

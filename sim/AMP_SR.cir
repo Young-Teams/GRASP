@@ -1,0 +1,27 @@
+﻿* AMP_SR -- engineering SR (datasheet style), compact model
+.include 'sky130_compact.lib'
+.include 'AMP.cir'
+
+V1 VSS 0 dc=0
+V0 VDD 0 dc=1.8
+
+VIN Vinn 0 PULSE(1.8 0 1u 1n 1n 5u 10u)
+VIP Vinp 0 PULSE(0 1.8 1u 1n 1n 5u 10u)
+
+XI1 Vinp Vinn VDD VSS Vout AMP
+C1 VOUT 0 2e-12
+
+.tran 0.1n 2u
+
+.CONTROL
+run
+write SR_tran.txt time v(vout)
+let v10 = 0.18
+let v90 = 1.62
+meas tran t10 when v(VOUT)=v10 RISE=1
+meas tran t90 when v(VOUT)=v90 RISE=1
+let sr = (v90 - v10)/(t90 - t10)
+let sr_us = sr/1e6
+echo "SR= $&sr_us" > SR_1.txt
+.ENDC
+.END
